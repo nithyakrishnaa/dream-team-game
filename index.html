@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your Dream Team</title>
+    <!-- Use a simple, modern font -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a202c;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+        .hero-card {
+            background-color: #2d3748;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .hero-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 text-white min-h-screen flex items-center justify-center">
+
+<div class="container bg-gray-800 p-6 sm:p-10 rounded-xl shadow-2xl space-y-8">
+    <div class="text-center space-y-4">
+        <h1 class="text-3xl sm:text-4xl font-bold text-teal-400">Build Your Dream Team</h1>
+        <p class="text-gray-300 text-lg">A game to understand Arrays of Objects in Java.</p>
+    </div>
+
+    <!-- Game Content Area -->
+    <div id="game-area" class="space-y-6">
+        <!-- Dynamic content will be injected here -->
+    </div>
+
+    <!-- Game Controls and Messages -->
+    <div class="space-y-4">
+        <div id="message-box" class="bg-gray-700 p-4 rounded-lg text-lg text-center font-medium">
+            Let's create a team of 5 heroes!
+        </div>
+        <div id="controls" class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
+            <!-- Buttons will be injected here -->
+        </div>
+        <div class="flex justify-center">
+            <button onclick="resetGame()" class="px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg transition-colors">
+                Restart Game
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // JavaScript for the game logic
+    class Hero {
+        constructor(name, powerLevel) {
+            this.name = name;
+            this.powerLevel = powerLevel;
+        }
+
+        // Method to get a simple SVG for a hero icon
+        static getIcon() {
+            return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-teal-400">
+                      <path d="M12 11.23V1.61M12 22.39V12.77M2.61 12H12M21.39 12H12M12 12l-4.24-4.24M12 12l4.24-4.24M12 12l-4.24 4.24M12 12l4.24 4.24"/>
+                    </svg>`;
+        }
+    }
+
+    let gameStep = 0;
+    let dreamTeam = [];
+    const teamSize = 5;
+
+    const gameArea = document.getElementById('game-area');
+    const messageBox = document.getElementById('message-box');
+    const controls = document.getElementById('controls');
+
+    function updateUI() {
+        gameArea.innerHTML = '';
+        controls.innerHTML = '';
+
+        if (gameStep === 0) {
+            // Step 0: Declaration
+            messageBox.textContent = "Step 1: Declare the array.";
+            gameArea.innerHTML = `
+                <div class="bg-gray-700 p-6 rounded-lg shadow-inner">
+                    <p class="text-xl font-semibold mb-4">First, we need a container for our heroes. In Java, this is called declaring the array.</p>
+                    <pre class="bg-gray-900 text-teal-300 p-4 rounded-lg overflow-x-auto">
+                        <code id="code-snippet">Hero[] dreamTeam;</code>
+                    </pre>
+                    <p class="mt-4 text-gray-400">This line creates a variable named <span class="font-mono text-white">dreamTeam</span> that can hold references to <span class="font-mono text-white">Hero</span> objects. It doesn't create the objects themselves, just the "library" or container for them.</p>
+                </div>
+            `;
+            controls.innerHTML = `
+                <button onclick="copyCode()" class="px-6 py-3 bg-gray-600 hover:bg-gray-500 text-white font-bold rounded-lg transition-colors flex items-center justify-center space-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span>Copy Code</span>
+                </button>
+                <button onclick="nextStep()" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors">
+                    Next Step
+                </button>
+            `;
+        } else if (gameStep === 1) {
+            // Step 1: Instantiation
+            messageBox.textContent = "Step 2: Instantiate the array.";
+            gameArea.innerHTML = `
+                <div class="bg-gray-700 p-6 rounded-lg shadow-inner">
+                    <p class="text-xl font-semibold mb-4">Now we need to reserve space in memory for our team. Let's create an array that can hold 5 heroes.</p>
+                    <pre class="bg-gray-900 text-teal-300 p-4 rounded-lg overflow-x-auto">
+                        <code id="code-snippet">dreamTeam = new Hero[5];</code>
+                    </pre>
+                    <p class="mt-4 text-gray-400">This line uses the <span class="font-mono text-white">new</span> keyword to create an array with a fixed size of 5. The slots are empty for now (containing <span class="font-mono text-white">null</span> references).</p>
+                </div>
+            `;
+            controls.innerHTML = `
+                <button onclick="copyCode()" class="px-6 py-3 bg-gray-600 hover:bg-gray-500 text-white font-bold rounded-lg transition-colors flex items-center justify-center space-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span>Copy Code</span>
+                </button>
+                <button onclick="nextStep()" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors">
+                    Next Step
+                </button>
+            `;
+        } else if (gameStep === 2) {
+            // Step 2: Initialization
+            messageBox.textContent = `Step 3: Recruit your heroes! Team member ${dreamTeam.length + 1} of ${teamSize}.`;
+            gameArea.innerHTML = `
+                <div class="bg-gray-700 p-6 rounded-lg shadow-inner">
+                    <p class="text-xl font-semibold mb-4">Now, let's create a new hero object and assign it to the next slot in our array.</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <input type="text" id="hero-name" placeholder="Hero Name (e.g., Captain Code)" class="w-full bg-gray-900 p-3 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-teal-400" required>
+                        <input type="number" id="hero-power" placeholder="Power Level (e.g., 90)" class="w-full bg-gray-900 p-3 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-teal-400" required>
+                    </div>
+                </div>
+            `;
+            controls.innerHTML = `
+                <button onclick="addHero()" class="w-full px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-lg transition-colors">
+                    Recruit Hero
+                </button>
+            `;
+        } else if (gameStep === 3) {
+            // Step 3: Display Final Team
+            messageBox.textContent = "Congratulations! Your Dream Team is complete!";
+            gameArea.innerHTML = `
+                <div class="bg-gray-700 p-6 rounded-lg shadow-inner">
+                    <p class="text-xl font-semibold mb-6 text-center">Here's your final team roster:</p>
+                    <div id="roster" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+            `;
+            const roster = document.getElementById('roster');
+            dreamTeam.forEach(hero => {
+                roster.innerHTML += `
+                    <div class="hero-card p-4 rounded-xl shadow-lg flex items-center space-x-4">
+                        ${Hero.getIcon()}
+                        <div>
+                            <h3 class="text-xl font-semibold text-white">${hero.name}</h3>
+                            <p class="text-gray-400">Power Level: <span class="font-bold text-teal-300">${hero.powerLevel}</span></p>
+                        </div>
+                    </div>
+                `;
+            });
+            controls.innerHTML = '';
+        }
+    }
+
+    function nextStep() {
+        gameStep++;
+        updateUI();
+    }
+
+    function addHero() {
+        const nameInput = document.getElementById('hero-name');
+        const powerInput = document.getElementById('hero-power');
+
+        const name = nameInput.value;
+        const powerLevel = parseInt(powerInput.value);
+
+        if (!name || isNaN(powerLevel) || powerLevel <= 0) {
+            messageBox.textContent = "Please enter a valid hero name and power level.";
+            return;
+        }
+
+        const newHero = new Hero(name, powerLevel);
+        dreamTeam.push(newHero);
+        
+        nameInput.value = '';
+        powerInput.value = '';
+        messageBox.textContent = `Hero ${name} recruited! Team member ${dreamTeam.length} of ${teamSize}.`;
+
+        if (dreamTeam.length >= teamSize) {
+            nextStep();
+        } else {
+            // Keep the user on the same step to add the next hero
+            updateUI();
+            document.getElementById('hero-name').focus();
+        }
+    }
+
+    function copyCode() {
+        const codeElement = document.getElementById('code-snippet');
+        const textToCopy = codeElement.innerText;
+        
+        const tempTextArea = document.createElement('textarea');
+        tempTextArea.value = textToCopy;
+        document.body.appendChild(tempTextArea);
+        tempTextArea.select();
+        try {
+            document.execCommand('copy');
+            messageBox.textContent = "Code copied to clipboard!";
+        } catch (err) {
+            console.error('Failed to copy text: ', err);
+            messageBox.textContent = "Failed to copy code. Please copy manually.";
+        }
+        document.body.removeChild(tempTextArea);
+    }
+
+    function resetGame() {
+        gameStep = 0;
+        dreamTeam = [];
+        updateUI();
+        messageBox.textContent = "Let's create a team of 5 heroes!";
+    }
+
+    window.onload = updateUI;
+
+</script>
+
+</body>
+</html>
